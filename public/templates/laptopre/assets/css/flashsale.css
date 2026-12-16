@@ -1,0 +1,1626 @@
+/* ============================================================================
+   FLASH SALE FESTIVAL PAGE (/khuyen-mai) — 3D TGDD HERO · FESTIVE VOUCHERS · STICKY DIRECTORY
+   - Seamless Top #48a3f6 -> Bottom #f4f7fb Hero (0px Page Background Seam Line!)
+   - Live Staggered Zoom-In / Zoom-Out Animated Floating Banner Elements
+   - 3 Festive Voucher Tickets:
+       1) Member Voucher: Warm Gold + Crisp White Ornaments
+       2) Christmas Deal: Festive Red + Snow-White Ornaments & Snowflakes
+       3) Trade-In & Student: Harmonious Sky-Royal Blue + Crisp White Ornaments
+   - Zero-Overlap Sticky Header + Sticky Directory Scroll Offset (--fs-scroll-offset)
+   - Desktop Sticky Section Directory Tree with Xmas Tree + Swinging Golden Bell & Active Glow
+   Scoped --fs-* variables only (never redeclares --th-* from base.css).
+   ============================================================================ */
+
+.fs-page-wrap {
+    --fs-page-bg: #f4f7fb;
+    --fs-sapphire: #084a84;
+    --fs-ocean: #107088;
+    --fs-teal: #084f61;
+    --fs-amethyst: #622b93;
+    background-color: var(--fs-page-bg);
+    padding: 0 0 18px;
+}
+.fs-page-wrap > .container {
+    max-width: var(--th-container-max);
+    margin-bottom: 0 !important;
+}
+@media (min-width: 992px) {
+    .fs-page-wrap > .container {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+@media (max-width: 991.98px) {
+    .fs-page-wrap {
+        padding: 0 0 12px;
+    }
+    .fs-page-wrap > .container {
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+/* 1. FULL-BLEED 3D TGDD HERO (#48A3F6 TOP -> #F4F7FB PAGE BG BOTTOM — ZERO SEAM!) */
+.fs-hero-bleed {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    line-height: 0;
+    background: linear-gradient(180deg, #48a3f6 0%, #48a3f6 58%, #f4f7fb 58%, #f4f7fb 100%);
+}
+.fs-hero-bleed::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background: linear-gradient(180deg, #48a3f6 0%, rgba(72, 163, 246, 0) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+.fs-hero-bleed::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 34px;
+    background: linear-gradient(180deg, rgba(244, 247, 251, 0) 0%, #f4f7fb 92%, #f4f7fb 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+.fs-hero-bleed-media {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+.fs-hero-bleed-media picture {
+    display: block;
+    width: 100%;
+}
+.fs-hero-bleed-media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4.45 / 1;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: cover;
+    object-position: 50% 51%;
+}
+
+/* Live Floating Zoom-In / Zoom-Out 3D Callout Elements on Hero Banner */
+.fs-hero-live-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+}
+.fs-hero-live-inner {
+    position: relative;
+    width: 100%;
+    max-width: var(--th-container-max);
+    height: 100%;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 14px 0;
+}
+.fs-hero-float-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px 0 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    will-change: transform;
+}
+.fs-hfp-ico {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    flex-shrink: 0;
+}
+.fs-hero-float-pill.is-timer-pill {
+    background: linear-gradient(135deg, #ef4444 0%, #be123c 100%);
+    border: 1.5px solid #fde047;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(190, 18, 60, 0.32);
+    animation: fsZoomInOutA 2.3s ease-in-out infinite;
+}
+.fs-hero-float-pill.is-timer-pill .fs-hfp-ico {
+    background: #fde047;
+    color: #991b1b;
+}
+.fs-hero-float-pill.is-deal-pill {
+    background: linear-gradient(135deg, #fffbeb 0%, #fde047 100%);
+    border: 1.5px solid #ffffff;
+    color: #92400e;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    animation: fsZoomInOutB 2.6s ease-in-out infinite 0.65s;
+}
+.fs-hero-float-pill.is-deal-pill .fs-hfp-ico {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+@keyframes fsZoomInOutA {
+    0%, 100% { transform: scale(1) translateY(0); }
+    50%      { transform: scale(1.09) translateY(-2px); }
+}
+@keyframes fsZoomInOutB {
+    0%, 100% { transform: scale(1) translateY(0); }
+    50%      { transform: scale(1.08) translateY(-2.5px); }
+}
+
+/* 1A. TIMELINE & COUNTDOWN CARD OVERLAPPING CLEANLY BELOW THE HERO */
+.fs-timeline-card {
+    position: relative;
+    z-index: 4;
+    margin-top: -4px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #084a84;
+    border: 1.5px solid #bae6fd;
+    box-shadow: 0 10px 26px rgba(8, 74, 132, 0.13);
+}
+.fs-timeline-hub {
+    background: linear-gradient(90deg, #084a84 0%, #0d5c95 52%, #107088 100%);
+    color: #ffffff;
+}
+.fs-timeline-grid {
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+    border-bottom: 1px solid #bae6fd;
+}
+.fs-timeline-grid::-webkit-scrollbar { display: none; }
+
+.fs-tl-slot {
+    flex: 1 1 0;
+    min-width: 142px;
+    padding: 9px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(180deg, #f8fafc 0%, #e0f2fe 100%);
+    border-right: 1px solid rgba(14, 116, 144, 0.16);
+    transition: filter 0.16s ease;
+}
+.fs-tl-slot:last-child {
+    border-right: 0;
+}
+.fs-tl-slot:not(.is-active):hover {
+    filter: brightness(0.98);
+}
+.fs-tl-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #084a84;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+.fs-tl-state {
+    margin-top: 2px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0369a1;
+}
+.fs-tl-slot.is-ended {
+    background: #f1f5f9;
+}
+.fs-tl-slot.is-ended .fs-tl-time {
+    color: #64748b;
+    text-decoration: line-through;
+}
+.fs-tl-slot.is-ended .fs-tl-state {
+    color: #64748b;
+}
+.fs-tl-slot.is-active {
+    position: relative;
+    background: linear-gradient(135deg, #f43f5e 0%, #dc2626 100%);
+    border-right-color: rgba(255, 255, 255, 0.28);
+}
+.fs-tl-slot.is-active .fs-tl-time,
+.fs-tl-slot.is-active .fs-tl-state {
+    color: #ffffff;
+}
+.fs-tl-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fef08a;
+    box-shadow: 0 0 0 3px rgba(254, 240, 138, 0.34);
+    animation: fsPulseDot 1.4s ease-in-out infinite;
+}
+@keyframes fsPulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.3); opacity: 0.78; }
+}
+
+.fs-countdown-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 8px 16px 9px;
+}
+.fs-cd-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.fs-cd-flash-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #fef08a;
+    color: #991b1b;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    animation: fsZoomInOutA 2.2s ease-in-out infinite;
+}
+.fs-cd-flash-tag i {
+    color: #dc2626;
+}
+.fs-cd-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+}
+.fs-cd-boxes {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.fs-cd-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 29px;
+    padding: 0 6px;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #084a84;
+    font-size: 14.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+}
+.fs-cd-sep {
+    color: #fef08a;
+    font-size: 15px;
+    font-weight: 800;
+}
+.fs-cd-rule {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #ffffff;
+}
+.fs-cd-rule i {
+    color: #7dd3fc;
+}
+
+/* 1B. 3 FESTIVE VOUCHER CARDS:
+       - Card 1 (Voucher Thanh Vien): Warm Gold + White Ornaments
+       - Card 2 (Sale Giang Sinh): Festive Christmas Red + Snow-White Ornaments
+       - Card 3 (Thu Cu & HSSV): Bright Sky-Royal Blue + White Ornaments */
+.fs-voucher-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+    margin-bottom: 14px;
+}
+.fs-vt-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 16px 13px 18px;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.fs-vt-card:hover {
+    transform: translateY(-2px);
+}
+.fs-vt-deco {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+/* Card 1: Warm Gold + White Decorative Ribbons & Stars */
+.fs-vt-card.is-member {
+    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 52%, #f97316 100%);
+    border: 1.5px solid #fde68a;
+    color: #451a03;
+    box-shadow: 0 10px 22px rgba(245, 158, 11, 0.22);
+}
+/* Card 2: Festive Christmas Red + Snow-White Baubles, Snowflakes & Snowdrift */
+.fs-vt-card.is-xmas {
+    background: linear-gradient(135deg, #dc2626 0%, #ef4444 48%, #b91c1c 100%);
+    border: 1.5px solid #fecaca;
+    color: #ffffff;
+    box-shadow: 0 10px 22px rgba(220, 38, 38, 0.24);
+}
+/* Card 3: Bright Sky-Royal Blue + White Sparkles & Silk Wave (Harmonious Triad with Gold & Red · >= 4.7:1 WCAG AA Contrast) */
+.fs-vt-card.is-hssv {
+    background: linear-gradient(135deg, #0d63c9 0%, #1d76f2 52%, #0284c7 100%);
+    border: 1.5px solid #bae6fd;
+    color: #ffffff;
+    box-shadow: 0 10px 22px rgba(13, 99, 201, 0.22);
+}
+.fs-vt-card::before,
+.fs-vt-card::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--fs-page-bg);
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    z-index: 4;
+}
+.fs-vt-card::before { left: -9px; }
+.fs-vt-card::after  { right: -9px; }
+
+.fs-vt-body {
+    position: relative;
+    z-index: 2;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+}
+.fs-vt-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.01em;
+}
+.fs-vt-kicker i {
+    color: #fef08a;
+}
+.fs-vt-card.is-member .fs-vt-kicker {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #92400e;
+}
+.fs-vt-card.is-member .fs-vt-kicker i {
+    color: #dc2626;
+}
+.fs-vt-val {
+    font-size: 25px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+}
+.fs-vt-card.is-member .fs-vt-val {
+    color: #7f1d1d;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.fs-vt-card.is-xmas .fs-vt-val {
+    color: #fef08a;
+    text-shadow: 0 2px 8px rgba(127, 29, 29, 0.35);
+}
+.fs-vt-cond {
+    display: inline-block;
+    padding: 2.5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.35;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+.fs-vt-card.is-xmas .fs-vt-cond {
+    color: #991b1b;
+}
+.fs-vt-stub {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.fs-vt-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1.5px solid #ffffff;
+    background: #ffffff;
+    color: #003b9a !important;
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.fs-vt-card.is-member .fs-vt-cta {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    border-color: #ffffff;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.28);
+}
+.fs-vt-card.is-xmas .fs-vt-cta {
+    background: linear-gradient(180deg, #fffbeb 0%, #fde047 100%);
+    border-color: #ffffff;
+    color: #991b1b !important;
+}
+.fs-vt-cta:hover {
+    transform: scale(1.05);
+}
+
+/* ============================================================================
+   2. REFINED FROSTED-GLASS CAPSULE STICKY NAV BAR (APPLE HIG · SLEEK · ZERO CLUTTER)
+   ============================================================================ */
+.fs-sticky-nav-wrap {
+    position: sticky;
+    top: calc(var(--fs-desk-hdr-h, 102px) + 8px);
+    z-index: 45;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+.fs-sticky-nav {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: auto;
+    max-width: 100%;
+    padding: 5px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(203, 213, 225, 0.82);
+    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    transition: box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.fs-sticky-nav-wrap.is-pinned .fs-sticky-nav {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(148, 163, 184, 0.45);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff;
+}
+.fs-sticky-nav::-webkit-scrollbar { display: none; }
+
+/* Sleek Segmented Capsule Tab Items */
+.fs-nav-pill {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex: 0 0 auto;
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #334155 !important;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    text-decoration: none !important;
+    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.fs-nav-i {
+    font-size: 13px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.18s ease, color 0.18s ease;
+}
+.fs-nav-pill.is-tone-golden:not(.is-active) .fs-nav-i {
+    color: #f59e0b !important;
+}
+.fs-nav-pill.is-tone-laptop:not(.is-active) .fs-nav-i {
+    color: #2563eb !important;
+}
+.fs-nav-pill.is-tone-pcmon:not(.is-active) .fs-nav-i {
+    color: #0d9488 !important;
+}
+.fs-nav-pill.is-tone-acc:not(.is-active) .fs-nav-i {
+    color: #7c3aed !important;
+}
+.fs-nav-pill:not(.is-active):hover {
+    background: #f1f5f9;
+    color: #0f172a !important;
+}
+
+/* Unified Refined Brand-Blue Active Capsule (Strict White Text & White Icon >= 4.6:1 Contrast) */
+.fs-nav-pill.is-active {
+    background: linear-gradient(135deg, #2585f0 0%, #0d63c9 100%);
+    border-color: transparent;
+    color: #ffffff !important;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(13, 99, 201, 0.28);
+}
+.fs-nav-pill.is-active .fs-nav-i {
+    color: #ffffff !important;
+}
+
+/* Tasteful Festive Christmas Capsule Tab */
+.fs-nav-pill.is-xmas-pill {
+    background: #fff5f6;
+    border-color: #fecdd3;
+    color: #be123c !important;
+    font-weight: 600;
+}
+.fs-nav-pill.is-xmas-pill:not(.is-active):hover {
+    background: #ffe4e6;
+    border-color: #fda4af;
+    color: #9f1239 !important;
+}
+.fs-xmas-art-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+.fs-xmas-tree-svg {
+    display: block;
+    filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.14));
+}
+.fs-xmas-bell-ico {
+    position: absolute;
+    right: -3px;
+    bottom: -1px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #dc2626;
+    border: 1px solid #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7px;
+    transform-origin: 50% 15%;
+    animation: fsXmasBellSwing 2.2s ease-in-out infinite;
+}
+.fs-xmas-bell-ico i {
+    color: #fde047 !important;
+    font-size: 7px !important;
+}
+.fs-nav-pill.is-xmas-pill.is-active {
+    background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+    border-color: transparent;
+    color: #ffffff !important;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(190, 18, 60, 0.28);
+}
+
+@keyframes fsXmasBellSwing {
+    0%, 100% { transform: rotate(0deg); }
+    20%      { transform: rotate(15deg); }
+    40%      { transform: rotate(-13deg); }
+    60%      { transform: rotate(8deg); }
+    80%      { transform: rotate(-6deg); }
+}
+@keyframes fsXmasTreePulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.10); }
+}
+
+/* ============================================================================
+   3. UNIFIED 4 AURORA STAGES (ZERO STICKY-BAR OVERLAP + GENTLE PODIUM ZOOM/SHEEN)
+   ============================================================================ */
+.fs-tgdd-stage {
+    margin-bottom: 18px;
+    scroll-margin-top: var(--fs-scroll-offset, 178px);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1.5px solid #7dd3fc;
+    box-shadow: 0 12px 30px rgba(8, 74, 132, 0.16);
+    background: #084a84;
+}
+.fs-tgdd-stage.is-laptop-stage {
+    border-color: #67e8f9;
+    background: #107088;
+    box-shadow: 0 12px 30px rgba(16, 112, 136, 0.16);
+}
+.fs-tgdd-stage.is-pcmon-stage {
+    border-color: #5eead4;
+    background: #084f61;
+    box-shadow: 0 12px 30px rgba(8, 79, 97, 0.16);
+}
+.fs-tgdd-stage.is-acc-stage {
+    border-color: #d8b4fe;
+    background: #622b93;
+    box-shadow: 0 12px 30px rgba(98, 43, 147, 0.18);
+}
+
+.fs-podium-header {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+    overflow: hidden;
+    border: 0 !important;
+    z-index: 3;
+}
+/* Gentle 3D Specular Sheen Gliding Across Stage Podium Banners */
+.fs-podium-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -55%;
+    width: 34%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-24deg);
+    pointer-events: none;
+    z-index: 4;
+    animation: fsPodiumGloss 4.6s ease-in-out infinite;
+}
+@keyframes fsPodiumGloss {
+    0%        { left: -55%; }
+    45%, 100% { left: 130%; }
+}
+.fs-podium-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 18px;
+    pointer-events: none;
+    z-index: 3;
+    background: linear-gradient(180deg, rgba(8, 74, 132, 0) 0%, rgba(8, 74, 132, 0.92) 100%);
+}
+.is-laptop-stage .fs-podium-header::after {
+    background: linear-gradient(180deg, rgba(16, 112, 136, 0) 0%, rgba(16, 112, 136, 0.92) 100%);
+}
+.is-pcmon-stage .fs-podium-header::after {
+    background: linear-gradient(180deg, rgba(8, 79, 97, 0) 0%, rgba(8, 79, 97, 0.92) 100%);
+}
+.is-acc-stage .fs-podium-header::after {
+    background: linear-gradient(180deg, rgba(98, 43, 147, 0) 0%, rgba(98, 43, 147, 0.92) 100%);
+}
+.fs-podium-header picture {
+    display: block;
+    width: 100%;
+}
+.fs-podium-header picture img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5.4 / 1;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: cover;
+    object-position: 50% 51.5%;
+    transform-origin: 50% 50%;
+    animation: fsPodiumBreath1 3.6s ease-in-out infinite;
+}
+.is-pcmon-stage .fs-podium-header picture img,
+.is-acc-stage .fs-podium-header picture img {
+    object-position: 50% 50%;
+    transform: scale(1.26);
+    transform-origin: 50% 50%;
+    animation: fsPodiumBreath2 3.6s ease-in-out infinite;
+}
+@keyframes fsPodiumBreath1 {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.022); }
+}
+@keyframes fsPodiumBreath2 {
+    0%, 100% { transform: scale(1.26); }
+    50%      { transform: scale(1.286); }
+}
+
+/* 4. EXACT IMG 2-5 AURORA + WHITE CLOUD/WAVE STAGE BODIES */
+.fs-stage-body {
+    position: relative;
+    z-index: 2;
+    padding: 12px 14px 18px;
+    border: 0 !important;
+}
+.fs-stage-body.is-golden {
+    background: #084a84 url("/templates/laptopre/assets/images/banners/stage-aurora-sapphire.jpg?v=16") center bottom / cover no-repeat;
+}
+.fs-stage-body.is-laptop {
+    background: #107088 url("/templates/laptopre/assets/images/banners/stage-aurora-ocean.jpg?v=16") center bottom / cover no-repeat;
+}
+.fs-stage-body.is-pc-monitor {
+    background: #084f61 url("/templates/laptopre/assets/images/banners/stage-aurora-teal.jpg?v=16") center bottom / cover no-repeat;
+}
+.fs-stage-body.is-accessory {
+    background: #622b93 url("/templates/laptopre/assets/images/banners/stage-aurora-amethyst.jpg?v=16") center bottom / cover no-repeat;
+}
+.fs-stage-body.is-laptop[data-lazy-bg="1"]:not(.is-bg-loaded) {
+    background-image: linear-gradient(180deg, #107088 0%, #38bdf8 65%, #ffffff 100%);
+}
+.fs-stage-body.is-pc-monitor[data-lazy-bg="1"]:not(.is-bg-loaded) {
+    background-image: linear-gradient(180deg, #084f61 0%, #14b8a6 65%, #ffffff 100%);
+}
+.fs-stage-body.is-accessory[data-lazy-bg="1"]:not(.is-bg-loaded) {
+    background-image: linear-gradient(180deg, #622b93 0%, #a855f7 65%, #ffffff 100%);
+}
+
+/* Capsule Filter Bar — Crisp White Brand Chips & International Ribbon-Matched Active Pills */
+.fs-capsule-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 7px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 2px 12px;
+}
+.fs-capsule-bar::-webkit-scrollbar { display: none; }
+
+.fs-capsule-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    height: 35px;
+    min-width: 0;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    color: #0f172a;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.fs-capsule-pill i {
+    color: #0284c7;
+    font-size: 12.5px;
+}
+.is-pcmon-stage .fs-capsule-pill i {
+    color: #0d9488;
+}
+.is-acc-stage .fs-capsule-pill i {
+    color: #7c3aed;
+}
+.fs-pct-ico {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #e11d48;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+.fs-capsule-pill.is-brand-logo {
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    padding: 2px 9px;
+    height: 35px;
+    min-width: 0;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+}
+.fs-capsule-pill.is-brand-logo img {
+    height: 26px;
+    width: auto;
+    max-width: 84px;
+    object-fit: contain;
+    display: block;
+}
+.fs-capsule-pill:hover {
+    transform: translateY(-1px);
+}
+.fs-capsule-pill.is-brand-logo:hover {
+    border-color: #fde047;
+    background: #ffffff;
+}
+.fs-capsule-pill.is-active {
+    background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+    border-color: #ffe4e6;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+}
+.is-laptop-stage .fs-capsule-pill.is-active:not(.is-brand-logo) {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    border-color: #fed7aa;
+}
+.is-acc-stage .fs-capsule-pill.is-active:not(.is-brand-logo) {
+    background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+    border-color: #fbcfe8;
+}
+.fs-capsule-pill.is-active .fs-pct-ico {
+    background: #fef08a;
+    color: #9f1239;
+}
+.is-laptop-stage .fs-capsule-pill.is-active .fs-pct-ico {
+    color: #9a3412;
+}
+.fs-capsule-pill.is-active i {
+    color: #ffffff !important;
+}
+.fs-capsule-pill.is-brand-logo.is-active {
+    background: #ffffff;
+    border: 2px solid #f97316;
+    box-shadow: 0 0 0 3px rgba(254, 215, 170, 0.85), 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+/* Symmetrical Responsive Grid: 5 Cols Desktop (10=5x2), 3 Cols iPad (9=3x3), 2 Cols Mobile (10=2x5) */
+.fs-grid-5col {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    align-items: stretch;
+}
+.product-card.is-fs-prehide {
+    display: none;
+}
+
+/* Pure White Crisp Product Cards inside Aurora + White Cloud/Wave Stages */
+.fs-page-wrap .product-card.th-tgdd-card {
+    border-radius: 12px !important;
+    border: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.fs-page-wrap .product-card.th-tgdd-card:hover {
+    transform: translateY(-3px);
+    border-color: #7dd3fc !important;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18) !important;
+}
+.fs-page-wrap .product-card.th-tgdd-card .product-image-wrapper {
+    position: relative;
+    height: 154px !important;
+    padding: 26px 10px 6px !important;
+    background: #ffffff;
+    border-radius: 0 !important;
+    flex-shrink: 0;
+}
+.fs-page-wrap .product-card.th-tgdd-card.th-promo-frame-card .product-image-wrapper {
+    padding: 20px 8px 46px !important;
+}
+.fs-page-wrap .product-card.th-tgdd-card .th-tgdd-top-event {
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    max-width: calc(100% - 58px);
+    height: 21px;
+    line-height: 21px;
+    padding: 0 7px;
+    border-radius: 5px;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 2;
+    pointer-events: none;
+}
+.fs-page-wrap .product-card.th-tgdd-card .product-details {
+    padding: 6px 10px 10px !important;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+.fs-page-wrap .product-card.th-tgdd-card .th-tgdd-tagrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 5px;
+    height: 24px;
+    min-height: 24px;
+    margin-bottom: 6px;
+    overflow: hidden;
+}
+.fs-page-wrap .product-card.th-tgdd-card .th-tgdd-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.fs-page-wrap .product-card.th-tgdd-card .th-tgdd-chip.is-installment {
+    background: #f2f4f7;
+    color: #475467;
+}
+.fs-page-wrap .product-card.th-tgdd-card .th-tgdd-chip.is-discount {
+    background: #fff1f2;
+    color: #dd2f2c;
+    border: 1px solid #fecdd3;
+    font-weight: 600;
+}
+.fs-page-wrap .product-card.th-tgdd-card .product-name a {
+    font-size: 14px !important;
+    line-height: 1.38 !important;
+    font-weight: 500 !important;
+    color: #1d1d1f !important;
+    height: 39px;
+    min-height: 39px !important;
+    max-height: 39px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.fs-page-wrap .product-card.th-tgdd-card .th-pcard-final-price {
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    color: #dd2f2c !important;
+}
+.fs-page-wrap .product-card.th-tgdd-card .th-fs-stock-bar,
+.fs-page-wrap .product-card.th-tgdd-card .th-xmas-card-pill {
+    margin-top: auto !important;
+}
+
+/* Stage-Synchronized High-Contrast Load-More CTA Button Over the Pure White Cloud/Wave Floor */
+.fs-stage-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+.fs-stage-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 250px;
+    height: 40px;
+    padding: 0 26px;
+    border-radius: 999px;
+    border: 1.5px solid #bae6fd;
+    background: linear-gradient(135deg, #107088 0%, #0d5c95 100%);
+    color: #ffffff !important;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none !important;
+    box-shadow: 0 6px 16px rgba(16, 112, 136, 0.24);
+    transition: transform 0.16s ease, filter 0.16s ease;
+}
+.fs-stage-more-btn i {
+    font-size: 12px;
+    color: #ffffff;
+}
+.fs-stage-more-btn:hover {
+    filter: brightness(1.07);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+.is-pcmon-stage .fs-stage-more-btn {
+    border-color: #99f6e4;
+    background: linear-gradient(135deg, #0d9488 0%, #084f61 100%);
+    box-shadow: 0 6px 16px rgba(8, 79, 97, 0.24);
+}
+.is-acc-stage .fs-stage-more-btn {
+    border-color: #e9d5ff;
+    background: linear-gradient(135deg, #7c3aed 0%, #622b93 100%);
+    box-shadow: 0 6px 16px rgba(98, 43, 147, 0.26);
+}
+.fs-stage-more-btn.is-xmas-more {
+    background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+    border: 1.5px solid #ffe4e6;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px rgba(190, 18, 60, 0.26);
+}
+
+/* 5. APPROVED CHRISTMAS SECTION — RED & SNOW-WHITE AURORA LANDSCAPE (ZERO STICKY OVERLAP!) */
+.fs-xmas-stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 15px 14px 18px;
+    background: #b91c1c url("/templates/laptopre/assets/images/banners/xmas-aurora-stage.jpg?v=16") center bottom / cover no-repeat;
+    border: 1.5px solid #fde047;
+    box-shadow: 0 12px 28px rgba(153, 27, 27, 0.20);
+    margin-bottom: 16px;
+    scroll-margin-top: var(--fs-scroll-offset, 178px);
+}
+.fs-xmas-stage[data-lazy-bg="1"]:not(.is-bg-loaded) {
+    background-image: linear-gradient(180deg, #991b1b 0%, #dc2626 62%, #fff1f2 100%);
+}
+.fs-xmas-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: linear-gradient(180deg, rgba(127, 29, 29, 0.40) 0%, rgba(185, 28, 28, 0.06) 38%, rgba(255, 255, 255, 0) 100%);
+}
+
+.fs-xmas-hd,
+.fs-xmas-inner-tray {
+    position: relative;
+    z-index: 2;
+}
+.fs-xmas-hd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    margin-bottom: 13px;
+    padding: 0 0 10px;
+    border-bottom: 1px solid rgba(254, 240, 138, 0.30);
+}
+.fs-xmas-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.fs-xmas-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #fef08a 0%, #fbbf24 100%);
+    color: #7f1d1d;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+.fs-xmas-eyebrow i {
+    color: #b91c1c;
+}
+.fs-xmas-article-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(127, 29, 29, 0.62);
+    border: 1px solid rgba(254, 240, 138, 0.72);
+    color: #ffffff !important;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: all 0.16s ease;
+}
+.fs-xmas-article-link i {
+    color: #fef08a;
+    font-size: 11px;
+}
+.fs-xmas-article-link:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #991b1b !important;
+}
+.fs-xmas-article-link:hover i {
+    color: #991b1b;
+}
+.fs-xmas-title {
+    margin: 5px 0 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(127, 29, 29, 0.62);
+}
+
+.fs-xmas-stage .th-xmas-filter-bar {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+.fs-xmas-inner-tray {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+/* 6. TRUST STRIP */
+.fs-trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 15px 18px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+.fs-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.fs-trust-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #48a3f6;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(72, 163, 246, 0.24);
+}
+.fs-trust-ico i {
+    color: #ffffff;
+}
+.fs-trust-item h6 {
+    margin: 0 0 2px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+}
+.fs-trust-item p {
+    margin: 0;
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fs-hero-float-pill,
+    .fs-cd-flash-tag,
+    .fs-nav-pill.is-active .fs-nav-ico,
+    .fs-nav-pill.is-active .fs-nav-jump-arr,
+    .fs-nav-pill.is-active::after,
+    .fs-xmas-tree-svg,
+    .fs-xmas-bell-ico,
+    .fs-xmas-hot-tag,
+    .fs-podium-header::before,
+    .fs-podium-header picture img {
+        animation: none !important;
+    }
+}
+
+/* ============================================================================
+   IPAD / TABLET BREAKPOINT (768px - 1199.98px): EXACT 3x3 = 9 CARDS & 0PX DOUBLE PADDING
+   ============================================================================ */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .fs-grid-5col {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .fs-golden-grid > .product-card:nth-child(n+10) {
+        display: none !important;
+    }
+    .fs-vt-card {
+        padding: 11px 12px 11px 14px;
+        gap: 7px;
+    }
+    .fs-vt-kicker {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+    .fs-vt-val {
+        font-size: 19.5px;
+        white-space: nowrap;
+    }
+    .fs-vt-cond {
+        font-size: 11px;
+        padding: 2.5px 8px;
+        border-radius: 10px;
+    }
+    .fs-vt-cta {
+        height: 32px;
+        padding: 0 12px;
+        font-size: 11.5px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .fs-hero-bleed-media img {
+        aspect-ratio: 4.1 / 1;
+        object-position: 50% 51%;
+    }
+    .fs-vt-card {
+        padding: 10px 10px 10px 12px;
+        gap: 6px;
+    }
+    .fs-vt-val {
+        font-size: 17px;
+    }
+    .fs-vt-cta {
+        height: 30px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+    .fs-hero-live-inner {
+        padding: 7px 12px 0;
+        gap: 6px;
+    }
+    .fs-hero-float-pill {
+        height: 25px;
+        font-size: 11px;
+        padding: 0 9px 0 5px;
+    }
+    .fs-hfp-ico {
+        width: 17px;
+        height: 17px;
+        font-size: 9px;
+    }
+    .fs-podium-header picture img {
+        aspect-ratio: 5.2 / 1;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .fs-timeline-card {
+        margin-top: 0;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        margin-bottom: 10px;
+    }
+    .fs-voucher-strip {
+        padding: 0 12px;
+        gap: 10px;
+        margin-top: 10px;
+        margin-bottom: 12px;
+    }
+    .fs-vt-card {
+        padding: 11px 14px;
+    }
+    .fs-vt-val {
+        font-size: 22px;
+    }
+    .fs-sticky-nav-wrap {
+        display: block;
+        pointer-events: auto;
+        top: var(--th-mob-hdr-h, calc(84px + env(safe-area-inset-top, 0px)));
+        margin: 0 0 12px;
+        padding: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(226, 232, 240, 0.95);
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .fs-sticky-nav {
+        display: flex;
+        width: 100%;
+        justify-content: flex-start !important;
+        padding: 7px 12px;
+        border-radius: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        gap: 7px;
+        scroll-padding-left: 12px;
+    }
+    .fs-sticky-nav-wrap.is-pinned .fs-sticky-nav {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+    }
+    .fs-nav-pill {
+        flex: 0 0 auto;
+        height: 34px;
+        padding: 0 14px;
+        font-size: 12.5px;
+        background: #f8fafc;
+        border-color: #e2e8f0;
+    }
+    .fs-nav-pill.is-xmas-pill {
+        background: #fff5f6;
+        border-color: #fecdd3;
+    }
+    .fs-sticky-nav::after {
+        content: "";
+        flex: 0 0 2px;
+    }
+    .fs-tgdd-stage {
+        border-radius: 0;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        margin-bottom: 12px;
+    }
+    .fs-stage-body {
+        padding: 10px 12px 16px;
+    }
+    .fs-xmas-stage {
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        padding: 14px 12px 18px;
+        margin-bottom: 12px;
+    }
+    .fs-trust-grid {
+        margin: 0 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ============================================================================
+   MOBILE-FIRST BREAKPOINT (<= 767.98px): FULL-BLEED 3D HERO · SLIM PODIUMS · 2x5
+   ============================================================================ */
+@media (max-width: 767.98px) {
+    .fs-page-wrap {
+        padding: 0 0 10px;
+    }
+    .fs-hero-bleed-media img {
+        aspect-ratio: 2.35 / 1 !important;
+        object-fit: cover;
+        object-position: 50% 50%;
+        transform: none;
+    }
+    .fs-hero-live-inner {
+        padding: 6px 8px 0;
+    }
+    .fs-hero-float-pill.is-deal-pill {
+        display: none;
+    }
+    .fs-hero-float-pill.is-timer-pill {
+        height: 25px;
+        padding: 0 8px 0 5px;
+        font-size: 11px;
+    }
+    .fs-hero-float-pill.is-timer-pill .fs-hfp-ico {
+        width: 15px;
+        height: 15px;
+        font-size: 8.5px;
+    }
+    .fs-tl-slot {
+        min-width: 114px;
+        padding: 8px 9px;
+    }
+    .fs-tl-time {
+        font-size: 13.5px;
+    }
+    .fs-tl-state {
+        font-size: 11px;
+    }
+    .fs-countdown-strip {
+        padding: 7px 8px 8px;
+        gap: 7px;
+    }
+    .fs-cd-box {
+        min-width: 29px;
+        height: 26px;
+        font-size: 13.5px;
+    }
+    .fs-cd-rule {
+        font-size: 11.5px;
+    }
+    .fs-voucher-strip {
+        display: grid;
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 86%;
+        gap: 9px;
+        padding: 0 8px 4px;
+        margin-bottom: 8px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .fs-voucher-strip::-webkit-scrollbar { display: none; }
+    .fs-vt-card {
+        scroll-snap-align: start;
+        padding: 11px 14px;
+    }
+    .fs-vt-val {
+        font-size: 22px;
+    }
+    .fs-vt-cond {
+        font-size: 11px;
+        padding: 2px 9px;
+    }
+    .fs-sticky-nav-wrap {
+        margin-bottom: 10px;
+    }
+    .fs-sticky-nav {
+        padding: 6px 8px;
+        gap: 6px;
+        scroll-padding-left: 8px;
+    }
+    .fs-nav-pill {
+        height: 34px;
+        padding: 0 10px 0 6px;
+        font-size: 12px;
+        gap: 5px;
+    }
+    .fs-nav-ico {
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+        font-size: 11px;
+    }
+    .fs-nav-pill:hover,
+    .fs-nav-pill.is-active {
+        transform: none;
+    }
+    .fs-tgdd-stage {
+        margin-bottom: 10px;
+    }
+    .fs-podium-header picture img {
+        aspect-ratio: 4.8 / 1 !important;
+        object-fit: cover;
+        object-position: 50% 50%;
+    }
+    /* Ảnh mobile đã cắt sát vùng nghệ thuật (fs-stage-*-mob.jpg) nên bỏ hack phóng to scale(1.26) của desktop */
+    .is-pcmon-stage .fs-podium-header picture img,
+    .is-acc-stage .fs-podium-header picture img {
+        object-position: 50% 50%;
+        transform: scale(1);
+        animation-name: fsPodiumBreath1;
+    }
+    .fs-stage-body {
+        padding: 8px 8px 14px;
+    }
+    .fs-capsule-bar {
+        justify-content: flex-start;
+        gap: 6px;
+        padding: 2px 0 10px;
+    }
+    .fs-capsule-pill {
+        height: 33px;
+        padding: 0 12px;
+        font-size: 12px;
+    }
+    .fs-capsule-pill.is-brand-logo {
+        height: 33px;
+        padding: 2px 9px;
+    }
+    .fs-capsule-pill.is-brand-logo img {
+        height: 24px;
+        max-width: 76px;
+    }
+    .fs-page-wrap .product-card.th-tgdd-card.th-promo-frame-card .product-image-wrapper {
+        padding: 14px 6px 36px !important;
+    }
+    .fs-grid-5col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .fs-stage-more-btn {
+        min-width: 216px;
+        height: 38px;
+        font-size: 12.5px;
+    }
+    .fs-xmas-stage {
+        padding: 13px 8px 15px;
+        margin-bottom: 10px;
+    }
+    .fs-xmas-hd {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-bottom: 10px;
+        padding: 0 0 9px;
+    }
+    .fs-xmas-meta-row {
+        justify-content: space-between;
+        flex-wrap: nowrap;
+    }
+    .fs-xmas-title {
+        font-size: 18px;
+        margin-top: 4px;
+    }
+    .fs-xmas-stage .th-xmas-filter-bar {
+        display: grid !important;
+        grid-template-columns: auto 1fr 1fr;
+        gap: 5px !important;
+        width: 100%;
+        overflow: visible !important;
+    }
+    .fs-xmas-stage .th-xmas-tab {
+        height: 33px;
+        padding: 0 9px;
+        font-size: 11.5px;
+        min-width: 0;
+    }
+    .fs-trust-grid {
+        margin: 0 8px;
+        gap: 8px;
+        padding: 10px;
+        border-radius: 12px;
+    }
+    .fs-trust-item {
+        gap: 8px;
+    }
+    .fs-trust-ico {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+    .fs-trust-item h6 {
+        font-size: 12px;
+    }
+    .fs-trust-item p {
+        font-size: 11px;
+    }
+}

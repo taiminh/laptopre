@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /gio-hang
+Disallow: /en/gio-hang
+Disallow: /cart/
+Disallow: /dat-hang-thanh-cong
+Disallow: /en/dat-hang-thanh-cong
+Disallow: /lich-su-mua-hang
+Disallow: /tim-kiem
+Disallow: /en/tim-kiem
+Disallow: /crawl-compare
+Disallow: /crawl-detail
+Disallow: /laravel-filemanager
+Disallow: /*?sort=
+Disallow: /*&sort=
+
+Sitemap: https://laptopre.vn/sitemap.xml

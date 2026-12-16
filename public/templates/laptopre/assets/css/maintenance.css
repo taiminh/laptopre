@@ -1,0 +1,87 @@
+/* =======================================================
+   TRANG BẢO TRÌ (MAINTENANCE PAGE) - BẢN FULL WIDTH
+======================================================= */
+
+.maintenance-section {
+    background-color: #f9f9f9; /* Nền ngoài cùng xám nhạt để làm nổi cục trắng */
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+/* --- XỬ LÝ ICON BÁNH RĂNG ĐỘNG --- */
+.animated-gears {
+    position: relative;
+    height: 100px;
+    width: 120px;
+    margin: 0 auto;
+}
+
+.gear-large {
+    font-size: 70px;
+    color: #0159a0;
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    animation: spin-right 4s linear infinite;
+}
+
+.gear-small {
+    font-size: 40px;
+    color: #d32f2f;
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    animation: spin-left 3s linear infinite;
+}
+
+@keyframes spin-right { 100% { transform: rotate(360deg); } }
+@keyframes spin-left { 100% { transform: rotate(-360deg); } }
+
+/* --- TYPOGRAPHY --- */
+.maintenance-title {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.maintenance-desc {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 700px;
+}
+
+.maintenance-progress .progress {
+    border-radius: 10px;
+    background-color: #e9ecef;
+}
+
+/* --- NÚT LIÊN HỆ --- */
+.maintenance-btn {
+    border-radius: 8px;
+    padding: 10px 24px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.maintenance-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Responsive Mobile */
+@media (max-width: 576px) {
+    .maintenance-title { font-size: 24px; }
+    .maintenance-desc { font-size: 15px; }
+    .maintenance-btn { width: 100%; margin: 0 0 10px 0 !important; }
+}
+
+.btn-zalo{
+    background: #17a2b8;
+    color: #fff;
+}
+
+.btn-zalo:hover{
+    color: #fff;
+}
