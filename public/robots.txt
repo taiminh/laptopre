@@ -1,0 +1,56 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /gio-hang
+Disallow: /en/gio-hang
+Disallow: /cart/
+Disallow: /dat-hang-thanh-cong
+Disallow: /en/dat-hang-thanh-cong
+Disallow: /lich-su-mua-hang
+Disallow: /tim-kiem
+Disallow: /en/tim-kiem
+Disallow: /crawl-compare
+Disallow: /crawl-detail
+Disallow: /laravel-filemanager
+Disallow: /*?sort=
+Disallow: /*&sort=
+
+# Block bandwidth-draining Chinese & scraper crawlers while preserving Google/Bing/Apple/Social SEO
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: Sogou web spider
+Disallow: /
+
+User-agent: Sogou inst spider
+Disallow: /
+
+User-agent: YisouSpider
+Disallow: /
+
+User-agent: 360Spider
+Disallow: /
+
+User-agent: HaosouSpider
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+Sitemap: https://laptopre.vn/sitemap.xml

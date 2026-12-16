@@ -1,0 +1,488 @@
+/* =======================================================
+   TRANG CÂU HỎI THƯỜNG GẶP (FAQ)
+======================================================= */
+
+.faq-section .section-main-title {
+    color: #1b7ad8;
+    font-weight: 700;
+}
+
+/* --- SIDEBAR DANH MỤC (ACCORDION) --- */
+.faq-category-card {
+    border: 1px solid #eaecf0;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: #fff;
+    transition: box-shadow 0.3s;
+}
+
+.faq-category-card:hover {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Nút bấm cha (Danh mục) */
+.faq-category-card .btn-link {
+    color: #333;
+    padding: 15px;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background-color: #f8f9fa;
+    transition: background-color 0.3s;
+}
+
+.faq-category-card .btn-link:not(.collapsed) {
+    background-color: #f0f7ff;
+    color: #1b7ad8;
+    border-bottom: 1px solid #e1ecf4;
+}
+
+.faq-category-card .cat-icon {
+    width: 24px;
+    font-size: 18px;
+    text-align: center;
+    margin-right: 12px;
+}
+
+.faq-category-card .arrow-icon {
+    font-size: 14px;
+    color: #adb5bd;
+    transition: transform 0.3s ease;
+}
+
+/* Xoay mũi tên 180 độ khi mở Menu */
+.faq-category-card .btn-link:not(.collapsed) .arrow-icon {
+    transform: rotate(180deg);
+    color: #1b7ad8;
+}
+
+/* --- DANH SÁCH CÂU HỎI CON --- */
+.faq-question-list {
+    padding: 5px 0;
+}
+
+.question-item {
+    border-radius: 6px;
+    margin: 2px 5px;
+    transition: background-color 0.2s;
+}
+
+.question-item a {
+    color: #555;
+    text-decoration: none;
+    padding: 10px 15px;
+    font-size: 14px;
+    line-height: 1.5;
+    border-radius: 6px;
+}
+
+.question-item a:hover {
+    background-color: #f4f6f8;
+    color: #1b7ad8;
+}
+
+/* Highlight câu hỏi đang xem */
+.question-item.active a {
+    background-color: #48a3f6;
+    color: #fff;
+    font-weight: 600;
+}
+
+.question-item.active a i {
+    color: #fff !important;
+}
+
+.question-item a i {
+    color: #ccc;
+    font-size: 12px;
+}
+
+/* --- KHU VỰC TRẢ LỜI CÂU HỎI (DESKTOP) --- */
+.faq-content-area {
+    min-height: 500px;
+}
+
+.faq-content-title {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* --- LƯỚI CAM KẾT DỊCH VỤ (Giống phần Hệ thống cửa hàng) --- */
+.service-grid-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.service-grid-list li {
+    display: flex;
+    align-items: center;
+    background: #f8f9fa;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #474c51;
+    border: 1px solid transparent;
+    transition: background 0.2s, border 0.2s;
+}
+
+.service-grid-list li:hover {
+    background: #fff;
+    border-color: #a0c2e0;
+}
+
+.service-grid-list li i {
+    color: #28a745;
+    font-size: 18px;
+    margin-top: 2px;
+    margin-right: 12px;
+}
+
+/* =======================================================
+   TYPOGRAPHY & NỘI DUNG BÀI VIẾT CHÍNH SÁCH (QUY TẮC ĐỒNG BỘ)
+   - Không làm thay đổi bố cục các khối card / grid có class riêng.
+   - Biến cục bộ dùng tiền tố --thp-* (không ghi đè --th-* header).
+   ======================================================= */
+.article-content,
+.th-policy-article {
+    --thp-accent: #1b7ad8;
+    --thp-accent-bright: #48a3f6;
+    --thp-heading: #0f172a;
+    --thp-subheading: #1e293b;
+    --thp-body: #334155;
+    --thp-muted: #64748b;
+    --thp-border: #e2e8f0;
+    --thp-surface: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--thp-body);
+    font-size: 15.5px;
+    line-height: 1.72;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.article-content > *:first-child,
+.th-policy-article > *:first-child {
+    margin-top: 0;
+}
+
+/* --- PHÂN CẤP THẺ HEADING (H2 - H6) --- */
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6,
+.th-policy-article h1,
+.th-policy-article h2,
+.th-policy-article h3,
+.th-policy-article h4,
+.th-policy-article h5,
+.th-policy-article h6 {
+    color: var(--thp-heading);
+    font-weight: 700;
+    margin-top: 1.35em;
+    margin-bottom: 0.5em;
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+}
+
+.article-content h1,
+.th-policy-article h1 {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.article-content h2,
+.th-policy-article h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--thp-accent);
+    margin: 26px 0 12px;
+}
+
+.article-content h2:not([class]),
+.th-policy-article h2:not([class]) {
+    border-bottom: 2px solid #e2eef9;
+    padding-bottom: 8px;
+}
+
+.article-content h3,
+.th-policy-article h3 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.42;
+    color: var(--thp-heading);
+    margin: 20px 0 8px;
+}
+
+.article-content h4,
+.th-policy-article h4 {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--thp-subheading);
+    margin: 14px 0 6px;
+}
+
+.article-content h5,
+.th-policy-article h5 {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.article-content h6,
+.th-policy-article h6 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--thp-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- ĐOẠN VĂN (P) & SPAN --- */
+.article-content p,
+.th-policy-article p {
+    font-size: 15.5px;
+    line-height: 1.72;
+    margin: 0 0 12px;
+    text-align: left;
+}
+
+.article-content p:last-child,
+.th-policy-article p:last-child {
+    margin-bottom: 0;
+}
+
+.article-content span,
+.th-policy-article span {
+    line-height: inherit;
+}
+
+/* --- IN ĐẬM & LIÊN KẾT --- */
+.article-content strong,
+.article-content b,
+.th-policy-article strong,
+.th-policy-article b {
+    font-weight: 700;
+}
+
+.article-content a:not(.btn):not([class*="-btn"]):not([class*="button"]),
+.th-policy-article a:not(.btn):not([class*="-btn"]):not([class*="button"]) {
+    color: var(--thp-accent);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.18s ease;
+}
+
+.article-content a:not(.btn):not([class*="-btn"]):not([class*="button"]):hover,
+.th-policy-article a:not(.btn):not([class*="-btn"]):not([class*="button"]):hover {
+    color: #0369a1;
+    text-decoration: underline;
+}
+
+/* --- DANH SÁCH (UL, OL, LI MẶC ĐỊNH - GIỮ NGUYÊN CÁC KHỐI CUSTOM CLASS) --- */
+.th-policy-article ul:not([class]),
+.th-policy-article ol:not([class]) {
+    margin: 0 0 14px;
+    padding-left: 22px;
+}
+
+.article-content li,
+.th-policy-article li {
+    line-height: 1.68;
+    margin-bottom: 6px;
+}
+
+.article-content li:last-child,
+.th-policy-article li:last-child {
+    margin-bottom: 0;
+}
+
+.th-policy-article ul:not([class]) li {
+    list-style-type: disc;
+}
+
+.article-content ol li,
+.th-policy-article ol li {
+    list-style-type: decimal;
+}
+
+/* --- ICON (H2/H3/H4, ĐOẠN VĂN, DANH SÁCH - GIỮ NGUYÊN ICON TRONG NÚT & BOX RIÊNG) --- */
+.th-policy-article i.fas,
+.th-policy-article i.far,
+.th-policy-article i.fab,
+.th-policy-article i.fa {
+    line-height: 1;
+    vertical-align: -0.05em;
+}
+
+.th-policy-article h2 > i,
+.th-policy-article h3 > i,
+.th-policy-article h4 > i {
+    margin-right: 8px;
+    font-size: 0.92em;
+}
+
+.th-policy-article p > i.fas:not(.fa-check-circle):not(.fa-check):not(.fa-exclamation-triangle):not(.fa-times-circle),
+.th-policy-article p > i.far:not(.fa-check-circle):not(.fa-check),
+.th-policy-article li > i.fas:not(.fa-check-circle):not(.fa-check):not(.fa-exclamation-triangle):not(.fa-times-circle),
+.th-policy-article li > i.far:not(.fa-check-circle):not(.fa-check) {
+    color: var(--thp-accent);
+    margin-right: 6px;
+}
+
+.th-policy-article i.fa-check-circle,
+.th-policy-article li > i.fa-check {
+    color: #16a34a;
+    margin-right: 6px;
+}
+
+.th-policy-article i.fa-exclamation-triangle {
+    color: #d97706;
+    margin-right: 6px;
+}
+
+.th-policy-article i.fa-times-circle {
+    color: #dc2626;
+    margin-right: 6px;
+}
+
+/* --- TRÍCH DẪN (BLOCKQUOTE) --- */
+.article-content blockquote,
+.th-policy-article blockquote {
+    border-left: 4px solid var(--thp-accent-bright);
+    background: var(--thp-surface);
+    margin: 16px 0;
+    padding: 14px 18px;
+    font-style: italic;
+    color: #475569;
+    border-radius: 0 8px 8px 0;
+}
+.article-content blockquote p:last-child,
+.th-policy-article blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* --- HÌNH ẢNH & RESPONSIVE PICTURE --- */
+picture.th-responsive-picture,
+.th-policy-article picture.th-policy-picture {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+.th-policy-article picture.th-policy-picture {
+    margin: 16px auto;
+}
+
+.article-content img:not(.th-idx-brand-logo),
+.th-policy-article img:not(.th-idx-brand-logo) {
+    max-width: 100%;
+    height: auto !important;
+    border-radius: 10px;
+    display: block;
+    margin: 16px auto;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+}
+
+.th-policy-article picture.th-policy-picture > img {
+    margin: 0 auto;
+}
+
+.article-content figcaption,
+.article-content .image-caption,
+.th-policy-article figcaption,
+.th-policy-article .image-caption {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--thp-muted);
+    font-style: italic;
+    margin-top: -8px;
+    margin-bottom: 16px;
+}
+
+/* --- BẢNG BIỂU (TABLE) --- */
+.article-table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 16px;
+    box-shadow: 0 0 0 1px var(--thp-border);
+    border-radius: 8px;
+}
+.article-content table,
+.th-policy-article table {
+    width: 100% !important;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin: 0 0 16px;
+}
+.article-content th,
+.article-content td,
+.th-policy-article th,
+.th-policy-article td {
+    border: 1px solid var(--thp-border);
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: middle;
+}
+.article-content th,
+.th-policy-article th {
+    background-color: var(--thp-surface);
+    font-weight: 700;
+    color: var(--thp-heading);
+    border-bottom: 2px solid #cbd5e1;
+}
+.article-content tbody tr:nth-child(even),
+.th-policy-article tbody tr:nth-child(even) {
+    background-color: #fbfcfd;
+}
+.article-content tbody tr:hover,
+.th-policy-article tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+@media (max-width: 767.98px) {
+    .article-content,
+    .th-policy-article,
+    .article-content p,
+    .th-policy-article p {
+        font-size: 14.5px;
+        line-height: 1.68;
+    }
+    .article-content h1,
+    .th-policy-article h1 {
+        font-size: 20px;
+    }
+    .article-content h2,
+    .th-policy-article h2 {
+        font-size: 18px;
+        margin: 20px 0 10px;
+    }
+    .article-content h3,
+    .th-policy-article h3 {
+        font-size: 15.5px;
+        margin: 16px 0 7px;
+    }
+    .article-content h4,
+    .th-policy-article h4 {
+        font-size: 14.5px;
+        margin: 12px 0 5px;
+    }
+    .article-content th,
+    .article-content td,
+    .th-policy-article th,
+    .th-policy-article td {
+        padding: 8px 10px;
+        font-size: 13.5px;
+    }
+}

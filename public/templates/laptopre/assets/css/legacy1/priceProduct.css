@@ -1,0 +1,71 @@
+.price-product-container {
+    width: 100%;
+    border-radius: 10px;
+    height: auto;
+   /*  border-style: dashed;
+    border-color: orange; */
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+.top-price-product-container {
+    display: flex;
+    vertical-align: middle;
+    align-items: baseline;
+    margin-bottom: 10px;
+    white-space: nowrap
+}
+
+.discount-price-product {
+    display: inline-block;
+    font-weight: 500;
+    color: aqua;
+    font-size: 25px;
+    vertical-align: middle;
+    color: #0159A0;
+    margin-right: 5px;
+}
+
+.main-price-product {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 14px;
+    color: #333;
+    text-decoration: line-through;
+    margin-right: 5px;
+}
+
+.amount-is-reduced {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 15px;
+    color: #fe0303;
+    margin-right: 5px;
+}
+
+.bottom-price-product-container {
+    display: flex;
+    align-items: center;
+    white-space: nowrap
+}
+
+.bottom-price-product-container .guarantee {
+    background-color: orange;
+    padding: 3px;
+    border-radius: 5px;
+    margin-right: 8px;
+
+}
+
+.bottom-price-product-container .installment {
+    background-color: rgb(170, 165, 154);
+    padding: 2px;
+    margin-right: 8px;
+
+}
+
+.bottom-price-product-container .vat-box {
+    background-color: rgb(170, 165, 154);
+    padding: 2px;
+
+}

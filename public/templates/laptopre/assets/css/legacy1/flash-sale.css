@@ -1,0 +1,117 @@
+.flash-sale-container {
+    margin-top: 10px;
+    width: 100%;
+    background-color: #167ac6;
+    padding: 10px;
+    height: auto;
+    }
+    .flash-sale-container .header-flash-sale {
+    width: 100%;
+    display: flex;
+    color: rgb(255, 255, 255);
+    justify-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    }
+    .flash-sale-container .body-flash-sale {
+    width: 100%;
+    display: flex;
+    justify-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    }
+    .flash-sale-container .body-flash-sale .product-price-sale {
+    font-weight: 700;
+    color: rgb(226, 166, 15);
+    font-size: 22px;
+    }
+    .flash-sale-container .bottom-flash-sale {
+    width: 100%;
+    display: flex;
+    justify-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    align-items: center;
+    }
+    .flash-sale-container .bottom-flash-sale .product-price-left {
+    display: flex;
+    color: rgb(255, 255, 255);
+    }
+    .flash-sale-container .bottom-flash-sale .product-price-left .product-not-sale {
+    display: flex;
+    text-decoration: line-through;
+    margin-right: 5px;
+    }
+    .countdown-flase-sale .countdown_container {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    text-align-last: center;
+    color: red;
+    }
+    .countdown-flase-sale .countdown_container .spanCountDown {
+    color: white;
+    }
+    .countdown-flase-sale .countdown_container .hour {
+    min-width: 30px;
+    padding: 3px;
+    margin-right: 5px;
+    background-color: white;
+    }
+    .countdown-flase-sale .countdown_container .minute {
+    min-width: 30px;
+    padding: 3px;
+    margin-left: 5px;
+    margin-right: 5px;
+    background-color: white;
+    }
+    .countdown-flase-sale .countdown_container .second {
+    min-width: 30px;
+    padding: 3px;
+    margin-left: 5px;
+    background-color: white;
+    }
+    .progress-flash-container {
+    min-width: 170px;
+    }
+    .progress-flash-container .progress-flash-sale {
+    background-color: rgb(255, 170, 175);
+    color: rgb(255, 255, 255);
+    border-radius: 10px;
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 20px;
+    }
+    .progress-flash-container .progress-flash-sale .deals__progress {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    /* //background-color: rgb(255, 66, 78); */
+    background-color: #0159a0;
+    height: 20px;
+    border-radius: 10px;
+    min-width: 20px;
+    }
+    .progress-flash-container .progress-flash-sale span {
+    font-size: 11px;
+    line-height: 16px;
+    padding: 0px 0px 0px 6px;
+    display: flex;
+    -webkit-box-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    text-align: center;
+    }
+    .progress-flash-container .progress-flash-sale .fire-icon {
+    z-index: 10;
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    bottom: 4px;
+    left: 5px;
+    }

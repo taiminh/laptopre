@@ -1,0 +1,1189 @@
+/* ========================================================
+   GIAO DIỆN SALE MÙA TRUNG THU - TRANH TRAN DEAL NGOT
+   Theme: Ấm áp, lễ hội, trăng tròn, đèn lồng
+   Màu chủ đạo: Vàng cam - Đỏ trung thu - Nâu đất
+
+   FIX: Background bao phủ toàn trang (header + content + footer)
+======================================================== */
+:root {
+    --tt-primary: #e65100;
+    --tt-secondary: #ff8f00;
+    --tt-accent: #ffc107;
+    --tt-danger: #c62828;
+    --tt-bg: #fff8e1;
+    --tt-bg-light: #fffde7;
+    --tt-bg-dark: #2d1b0e;
+    --tt-text: #3e2723;
+    --tt-text-light: #5d4037;
+    --tt-gray: #795548;
+    --tt-border: #ffe0b2;
+    --tt-gold: #ffd54f;
+    --tt-moon: #fffde7;
+}
+
+/* ========================================================
+   1. WRAPPER CHÍNH - BAO PHỦ TOÀN TRANG
+   Background được áp dụng tại đây để header và footer
+   cũng có background
+======================================================== */
+.tt-page-wrapper {
+    background: linear-gradient(180deg, var(--tt-bg) 0%, var(--tt-bg-light) 50%, var(--tt-bg) 100%);
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Hiệu ứng hạt confetti/trăng - overlay toàn trang */
+.tt-page-wrapper::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 213, 79, 0.3) 2px, transparent 2px),
+        radial-gradient(circle at 90% 10%, rgba(255, 193, 7, 0.4) 3px, transparent 3px),
+        radial-gradient(circle at 80% 80%, rgba(255, 143, 0, 0.2) 2px, transparent 2px),
+        radial-gradient(circle at 30% 90%, rgba(255, 213, 79, 0.3) 2px, transparent 2px),
+        radial-gradient(circle at 50% 50%, rgba(255, 193, 7, 0.15) 1px, transparent 1px);
+    background-size: 100px 100px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tt-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.d-none {
+    display: none !important;
+}
+
+/* ========================================================
+   2. HEADER - OVERRIDE BACKGROUND
+======================================================== */
+.tt-page-wrapper .th-header {
+    background: linear-gradient(135deg, var(--tt-danger) 0%, var(--tt-primary) 100%);
+    position: relative;
+    z-index: 100;
+}
+
+.tt-page-wrapper .th-header-bottom {
+    background: var(--tt-bg-dark);
+}
+
+/* ========================================================
+   3. BANNER CHÍNH - TRANH TRAN TRON
+======================================================== */
+.tt-hero {
+    display: block;
+    width: 100%;
+    line-height: 0;
+    border-radius: 0 0 30px 30px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(230, 81, 0, 0.2);
+    margin-bottom: -20px;
+    position: relative;
+    z-index: 2;
+}
+
+.tt-hero img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* ========================================================
+   4. ĐÈN LỒNG ANIMATION
+======================================================== */
+.tt-lanterns {
+    position: relative;
+    height: 80px;
+    margin-top: -40px;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    pointer-events: none;
+}
+
+.tt-lantern {
+    width: 50px;
+    height: 70px;
+    background: linear-gradient(180deg, #ff6b6b 0%, #ee5a24 50%, #ff6b6b 100%);
+    border-radius: 50% 50% 45% 45%;
+    position: relative;
+    animation: lantern-sway 3s ease-in-out infinite;
+    box-shadow: 0 0 30px rgba(255, 107, 107, 0.5);
+}
+
+.tt-lantern::before {
+    content: '福';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: bold;
+}
+
+.tt-lantern::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(180deg, #ffd700 0%, #ff8c00 100%);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.tt-lantern:nth-child(1) { animation-delay: 0s; }
+.tt-lantern:nth-child(2) { animation-delay: 0.5s; transform: scale(1.2); }
+.tt-lantern:nth-child(3) { animation-delay: 1s; }
+
+@keyframes lantern-sway {
+    0%, 100% { transform: translateX(0) rotate(-3deg); }
+    50% { transform: translateX(10px) rotate(3deg); }
+}
+
+/* ========================================================
+   5. THANH QUYỀN LỢI - STYLE TRUNG THU
+======================================================== */
+.tt-perks {
+    background: linear-gradient(90deg, var(--tt-danger) 0%, #e53935 50%, var(--tt-danger) 100%);
+    overflow: hidden;
+    padding: 12px 0;
+    border-radius: 20px;
+    margin: 20px 0;
+    box-shadow: 0 4px 20px rgba(198, 40, 40, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.tt-perks-track {
+    display: flex;
+    width: max-content;
+    animation: tt-marquee 40s linear infinite;
+    gap: 50px;
+}
+
+.tt-perks:hover .tt-perks-track {
+    animation-play-state: paused;
+}
+
+.tt-perks-track span {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.tt-perks-track span::before {
+    content: '🌕';
+    font-size: 16px;
+}
+
+@keyframes tt-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ========================================================
+   6. DẢI FLASH SALE + ĐẾM NGƯỢC - KHUNG GIỜ TỐI
+======================================================== */
+.tt-flash-strip {
+    margin: 25px 0;
+    background: linear-gradient(135deg, var(--tt-moon) 0%, #fff9c4 50%, var(--tt-gold) 100%);
+    border: 3px solid var(--tt-danger);
+    border-radius: 20px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow:
+        0 8px 32px rgba(230, 81, 0, 0.15),
+        inset 0 2px 4px rgba(255, 255, 255, 0.8);
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.tt-flash-strip::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.tt-flash-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.tt-moon-icon {
+    font-size: 48px;
+    animation: moon-glow 2s ease-in-out infinite;
+}
+
+@keyframes moon-glow {
+    0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(255, 193, 7, 0.8));
+        transform: scale(1);
+    }
+    50% {
+        filter: drop-shadow(0 0 25px rgba(255, 193, 7, 1));
+        transform: scale(1.05);
+    }
+}
+
+.tt-flash-text h3 {
+    color: var(--tt-danger);
+    font-size: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.tt-flash-text p {
+    color: var(--tt-text-light);
+    font-size: 13px;
+    font-weight: 600;
+    margin: 5px 0 0 0;
+}
+
+.tt-time-badge {
+    background: linear-gradient(135deg, var(--tt-danger) 0%, #b71c1c 100%);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: 800;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(198, 40, 40, 0.4);
+}
+
+.tt-time-badge i {
+    animation: bell-ring 1s ease-in-out infinite;
+}
+
+@keyframes bell-ring {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(15deg); }
+    75% { transform: rotate(-15deg); }
+}
+
+.tt-countdown {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tt-countdown-label {
+    color: var(--tt-text);
+    font-weight: 700;
+    font-size: 14px;
+    margin-right: 5px;
+}
+
+.tt-cd-box {
+    background: linear-gradient(180deg, var(--tt-text) 0%, var(--tt-text-light) 100%);
+    color: var(--tt-gold);
+    font-weight: 900;
+    font-size: 20px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    min-width: 50px;
+    text-align: center;
+    box-shadow:
+        0 4px 12px rgba(62, 39, 35, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--tt-gold);
+}
+
+.tt-cd-separator {
+    color: var(--tt-text);
+    font-weight: 900;
+    font-size: 24px;
+}
+
+/* ========================================================
+   7. KHUNG GIỜ VÀNG - 18H-22H
+======================================================== */
+.tt-golden-hours {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 25px 0;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.tt-golden-hours::before {
+    content: '🌙';
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 60px;
+    opacity: 0.3;
+}
+
+.tt-golden-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.tt-golden-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--tt-gold) 0%, var(--tt-accent) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 4px 20px rgba(255, 193, 7, 0.4);
+}
+
+.tt-golden-title h3 {
+    color: var(--tt-gold);
+    font-size: 22px;
+    font-weight: 900;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.tt-golden-title p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    margin: 5px 0 0 0;
+}
+
+.tt-time-slots {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.tt-time-slot {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--tt-gold);
+    border-radius: 15px;
+    padding: 15px 20px;
+    text-align: center;
+    flex: 1;
+    min-width: 120px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.tt-time-slot:hover,
+.tt-time-slot.active {
+    background: linear-gradient(135deg, var(--tt-gold) 0%, var(--tt-accent) 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+}
+
+.tt-time-slot:hover .tt-slot-time,
+.tt-time-slot.active .tt-slot-time {
+    color: var(--tt-text);
+}
+
+.tt-time-slot:hover .tt-slot-discount,
+.tt-time-slot.active .tt-slot-discount {
+    color: var(--tt-danger);
+}
+
+.tt-slot-time {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    display: block;
+}
+
+.tt-slot-discount {
+    color: var(--tt-gold);
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+/* ========================================================
+   8. THANH CÔNG CỤ: TÌM KIẾM - TAB LỌC - SẮP XẾP
+======================================================== */
+.tt-toolbar {
+    margin: 25px 0;
+    background: #fff;
+    border-radius: 20px;
+    padding: 18px 22px;
+    box-shadow: 0 8px 30px rgba(230, 81, 0, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    border: 2px solid var(--tt-border);
+    position: relative;
+    z-index: 2;
+}
+
+.tt-search {
+    position: relative;
+    flex: 1 1 220px;
+}
+
+.tt-search i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--tt-gray);
+}
+
+.tt-search input {
+    width: 100%;
+    border: 2px solid var(--tt-border);
+    border-radius: 30px;
+    padding: 12px 18px 12px 42px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+    background: var(--tt-bg);
+}
+
+.tt-search input:focus {
+    border-color: var(--tt-primary);
+    box-shadow: 0 0 0 4px rgba(230, 81, 0, 0.1);
+    background: #fff;
+}
+
+.tt-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex: 2 1 auto;
+}
+
+.tt-tab {
+    background: var(--tt-bg);
+    border: 2px solid transparent;
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--tt-text);
+    cursor: pointer;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tt-tab span {
+    background: rgba(230, 81, 0, 0.1);
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 11px;
+    color: var(--tt-primary);
+}
+
+.tt-tab:hover {
+    background: #fff;
+    border-color: var(--tt-border);
+    transform: translateY(-2px);
+}
+
+.tt-tab.active {
+    background: linear-gradient(135deg, var(--tt-primary) 0%, var(--tt-secondary) 100%);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(230, 81, 0, 0.3);
+}
+
+.tt-tab.active span {
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+}
+
+.tt-sort select {
+    border: 2px solid var(--tt-border);
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tt-text);
+    outline: none;
+    background: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tt-sort select:focus {
+    border-color: var(--tt-primary);
+}
+
+.tt-result-info {
+    margin: 15px 5px;
+    font-size: 14px;
+    color: var(--tt-gray);
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+}
+
+.tt-result-info strong {
+    color: var(--tt-primary);
+}
+
+/* ========================================================
+   9. LƯỚI SẢN PHẨM - STYLE TRUNG THU
+======================================================== */
+.tt-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: stretch;
+    position: relative;
+    z-index: 2;
+}
+
+.tt-card {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid var(--tt-border);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.tt-card.is-visible {
+    display: flex;
+    height: 100%;
+}
+
+.tt-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(230, 81, 0, 0.15);
+    border-color: var(--tt-gold);
+    z-index: 2;
+}
+
+.tt-card-img {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding-top: 100%;
+}
+
+.tt-card-img img {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.tt-card:hover .tt-card-img img {
+    transform: scale(1.08);
+}
+
+.tt-card-tags {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 2;
+}
+
+.tt-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.tt-tag-flash {
+    background: linear-gradient(135deg, var(--tt-danger) 0%, #b71c1c 100%);
+    animation: tag-pulse 2s ease-in-out infinite;
+}
+
+@keyframes tag-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.tt-tag-discount {
+    background: linear-gradient(135deg, var(--tt-secondary) 0%, var(--tt-primary) 100%);
+}
+
+.tt-tag-moon {
+    background: linear-gradient(135deg, var(--tt-gold) 0%, var(--tt-accent) 100%);
+    color: var(--tt-text) !important;
+}
+
+.tt-card-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    border-top: 2px solid var(--tt-bg);
+}
+
+.tt-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    margin-bottom: 10px;
+    width: fit-content;
+}
+
+.tt-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--tt-text);
+    line-height: 1.4;
+    height: 40px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    transition: 0.3s;
+}
+
+.tt-card-title:hover {
+    color: var(--tt-danger);
+    text-decoration: none;
+}
+
+.tt-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.tt-spec-item {
+    background: var(--tt-bg);
+    color: var(--tt-text-light);
+    font-size: 10px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-weight: 600;
+    border: 1px solid var(--tt-border);
+}
+
+.tt-price {
+    margin-top: auto;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.tt-price-new {
+    color: var(--tt-text);
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.tt-price-old {
+    color: #bdbdbd;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: line-through;
+}
+
+.tt-price-moon {
+    background: linear-gradient(135deg, var(--tt-gold) 0%, var(--tt-accent) 100%);
+    color: var(--tt-text);
+    font-size: 14px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.3);
+}
+
+.tt-btn-buy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--tt-danger) 0%, #b71c1c 100%);
+    color: #fff !important;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 0;
+    border-radius: 10px;
+    text-decoration: none !important;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(198, 40, 40, 0.3);
+}
+
+.tt-btn-buy:hover {
+    background: linear-gradient(135deg, var(--tt-primary) 0%, var(--tt-secondary) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(230, 81, 0, 0.4);
+}
+
+/* ========================================================
+   10. CARD SẢN PHẨM - CHI TIẾT BỔ SUNG
+======================================================== */
+.tt-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px 0 14px;
+}
+
+.tt-tag-percent {
+    background: linear-gradient(135deg, var(--tt-danger) 0%, #b71c1c 100%);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 8px;
+}
+
+.tt-brand-logo {
+    height: 20px;
+    max-width: 95px;
+    object-fit: contain;
+}
+
+.tt-brand-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--tt-gray);
+    text-transform: uppercase;
+}
+
+/* Lưới thông số kỹ thuật */
+.tt-card-specs {
+    padding: 12px 14px 0 14px;
+    min-height: 60px;
+}
+
+.tt-card-specs .specs-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+}
+
+.tt-card-specs .spec-block {
+    display: flex;
+    gap: 5px;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 4px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-left: 1px solid var(--tt-border);
+}
+
+.tt-card-specs .spec-block:first-child {
+    padding-left: 0;
+    border-left: none;
+}
+
+.tt-card-specs .spec-icon {
+    width: 14px;
+    height: 14px;
+    font-size: 12px;
+    color: var(--tt-gray);
+    flex-shrink: 0;
+    text-align: center;
+    margin-top: 2px;
+}
+
+.tt-card-specs .spec-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+}
+
+.tt-card-specs .spec-label {
+    display: none;
+}
+
+.tt-card-specs .spec-value {
+    font-size: 12px;
+    color: var(--tt-text);
+    font-weight: 800;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Thanh đếm ngược mini - Style trung thu */
+.tt-mini-countdown {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(90deg, var(--tt-bg-dark) 0%, #4a2c17 100%);
+    color: var(--tt-gold);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 12px;
+    border-radius: 25px;
+    margin: 0 14px 12px 14px;
+}
+
+.tt-mini-countdown i {
+    color: var(--tt-accent);
+}
+
+/* Badge ưu đãi thêm */
+.tt-card-promo-badge {
+    width: 100%;
+    object-fit: contain;
+    object-position: left center;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+/* ========================================================
+   11. TRẠNG THÁI RỖNG / XEM THÊM
+======================================================== */
+.tt-empty {
+    text-align: center;
+    padding: 70px 20px;
+    color: var(--tt-gray);
+    position: relative;
+    z-index: 2;
+}
+
+.tt-empty i {
+    font-size: 56px;
+    margin-bottom: 18px;
+    opacity: 0.4;
+}
+
+.tt-btn-reset {
+    margin-top: 14px;
+    background: linear-gradient(135deg, var(--tt-primary) 0%, var(--tt-secondary) 100%);
+    color: #fff;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tt-btn-reset:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(230, 81, 0, 0.3);
+}
+
+.tt-load-more {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.tt-btn-more {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 40px;
+    background: #fff;
+    color: var(--tt-primary);
+    border: 3px solid var(--tt-primary);
+    border-radius: 35px;
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tt-btn-more:hover {
+    background: linear-gradient(135deg, var(--tt-primary) 0%, var(--tt-secondary) 100%);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(230, 81, 0, 0.3);
+}
+
+.tt-btn-more:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================================
+   12. THỂ LỆ CHƯƠNG TRÌNH
+======================================================== */
+.tt-terms {
+    background: linear-gradient(135deg, #fff 0%, var(--tt-bg) 100%);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    margin: 35px 0;
+    box-shadow: 0 10px 40px rgba(230, 81, 0, 0.1);
+    border: 2px solid var(--tt-border);
+    position: relative;
+    z-index: 2;
+}
+
+.tt-terms h3 {
+    color: var(--tt-primary);
+    font-weight: 900;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.tt-terms h3 i {
+    color: var(--tt-accent);
+    margin-right: 8px;
+}
+
+.tt-terms p {
+    color: var(--tt-text-light);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.tt-btn-readmore {
+    background: linear-gradient(135deg, var(--tt-danger) 0%, #b71c1c 100%);
+    color: #fff;
+    font-weight: bold;
+    padding: 12px 35px;
+    border-radius: 35px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 6px 20px rgba(198, 40, 40, 0.3);
+}
+
+.tt-btn-readmore:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(198, 40, 40, 0.4);
+}
+
+/* ========================================================
+   13. FOOTER - OVERRIDE BACKGROUND
+======================================================== */
+.tt-page-wrapper .footer {
+    background: var(--tt-bg-dark) !important;
+    position: relative;
+    z-index: 10;
+}
+
+.tt-page-wrapper .footer-wrapper {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.tt-page-wrapper .footer-content,
+.tt-page-wrapper .footer-links h3,
+.tt-page-wrapper .store-group h3,
+.tt-page-wrapper .copyright,
+.tt-page-wrapper .store-address p,
+.tt-page-wrapper .store-phone a,
+.tt-page-wrapper .footer-links a {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.tt-page-wrapper .footer-links a:hover {
+    color: var(--tt-gold);
+}
+
+/* ========================================================
+   14. NÚT LÊN ĐẦU TRANG
+======================================================== */
+.tt-back-top {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--tt-primary) 0%, var(--tt-secondary) 100%);
+    color: #fff;
+    border: none;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 25px rgba(230, 81, 0, 0.4);
+    cursor: pointer;
+    z-index: 999;
+    transition: 0.3s;
+}
+
+.tt-back-top.is-visible {
+    display: flex;
+}
+
+.tt-back-top:hover {
+    transform: translateY(-4px);
+}
+
+/* ========================================================
+   15. RESPONSIVE
+======================================================== */
+@media (max-width: 1024px) {
+    .tt-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .tt-lanterns {
+        gap: 60px;
+    }
+    .tt-page-wrapper::before {
+        background-size: 80px 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tt-page-wrapper{
+        padding-top:95px;
+    }
+
+    .tt-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .tt-hero {
+        border-radius: 0 0 20px 20px;
+    }
+
+    .tt-lanterns {
+        height: 60px;
+        margin-top: -30px;
+    }
+
+    .tt-lantern {
+        width: 35px;
+        height: 50px;
+    }
+
+    .tt-lantern::before {
+        font-size: 14px;
+    }
+
+    .tt-flash-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 18px;
+    }
+
+    .tt-golden-hours {
+        padding: 18px;
+    }
+
+    .tt-time-slots {
+        flex-direction: column;
+    }
+
+    .tt-time-slot {
+        min-width: auto;
+    }
+
+    .tt-toolbar {
+        padding: 14px 16px;
+    }
+
+    .tt-search {
+        flex: 1 1 100%;
+    }
+
+    .tt-tabs {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 6px;
+    }
+
+    .tt-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tt-tab {
+        white-space: nowrap;
+    }
+
+    .tt-sort select {
+        width: 100%;
+    }
+
+    .tt-card-title {
+        font-size: 13px;
+        height: 36px;
+    }
+
+    .tt-price-new {
+        font-size: 16px;
+    }
+
+    .tt-cd-box {
+        font-size: 16px;
+        padding: 6px 10px;
+        min-width: 40px;
+    }
+
+    .tt-page-wrapper::before {
+        background-size: 60px 60px;
+        opacity: 0.5;
+    }
+}
+
+@media (max-width: 480px) {
+    .tt-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tt-perks-track {
+        gap: 30px;
+    }
+}

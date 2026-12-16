@@ -1,0 +1,91 @@
+.List_feature_icon {
+    position: relative;
+    text-align: center;
+}
+
+.List_feature_icon.scroll-left::before {
+    background: linear-gradient(to left, rgba(255 255 255/0), rgba(255 255 255/1));
+    content: '';
+    left: 0;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    width: 40px;
+    z-index: 1
+}
+
+.List_feature_icon.scroll-right::after {
+    background: linear-gradient(to right, rgba(255 255 255/0), rgba(255 255 255/1));
+    content: '';
+    height: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px
+}
+
+.List_feature_icon>span {
+    display: block;
+    margin-bottom: 10px;
+    padding-left: 10px
+}
+
+.box01__tab::-webkit-scrollbar {
+    display: none
+}
+
+.box01__tab .item {
+    display: inline-block;
+    margin-right: 5px;
+    text-align: center;
+    vertical-align: top;
+    width: 52px
+}
+
+.box01__tab .item img {
+    max-width: 100%;
+    height: auto
+}
+
+.box01__tab .item:last-child {
+    margin-right: 0
+}
+
+.box01__tab .item p {
+    font-size: 12px;
+    line-height: 14px;
+    margin-top: 3px;
+    white-space: normal
+}
+
+.box01__tab .item-border {
+    align-items: center;
+    border: 1px solid #e0e0e0;
+    border-radius: 2px;
+    display: flex;
+    justify-content: center;
+    min-height: 52px;
+    padding: 4px
+}
+
+.box01__tab .item.active .item-border {
+    border-color: #fb6e2e
+}
+
+[class^="icondetail-"],
+[class*="icondetail-"] {
+    background-image: url(//cdn.tgdd.vn/mwgcart/mwgcore/ContentMwg/images/TGDD/Mobile/icon_chitiet@2x-min.png?v=2);
+    background-repeat: no-repeat;
+    display: inline-block;
+    height: 30px;
+    width: 30px;
+    line-height: 30px;
+    vertical-align: middle;
+    background-size: 300px 180px
+}
+
+.icondetail-noibat {
+    background-position: 0 0;
+    height: 28px;
+    width: 28px
+}
