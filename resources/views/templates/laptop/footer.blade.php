@@ -170,6 +170,15 @@
                         <li><a href="{{ locale_url('/tin-tuc/tuyen-dung.html') }}">{{ ui('footer.careers', 'Thông tin tuyển dụng') }}</a></li>
                         <li><a href="{{ locale_url('/tin-tuc') }}">{{ ui('footer.tech_news', 'Tin tức công nghệ') }}</a></li>
                     </ul>
+                    <div class="footer-promo-block">
+                        <h4 class="mt-3">{{ ui('footer.promo_title', 'Thông tin khuyến mại') }}</h4>
+                        <ul class="footer-list">
+                            <li><a href="{{ locale_url('/khuyen-mai#fs-xmas-deals') }}">{{ ui('footer.xmas_sale', 'Sale Giáng Sinh - Giảm đến 1 triệu') }}</a></li>
+                            <li><a href="{{ locale_url('/cau-hoi-thuong-gap/chuong-trinh-chao-he-sale-ruc-ro-ap-dung-cho-toan-bo-nganh-hang-tai-laptoprevn') }}">{{ ui('footer.summer_sale', 'Chương trình Chào Hè - Sale Rực Rỡ') }}</a></li>
+                            <li><a href="{{ locale_url('/cau-hoi-thuong-gap/dac-quyen-tro-gia-danh-rieng-cho-hoc-sinh-sinh-vien-nganh-giao-duc') }}">{{ ui('footer.student_privilege', 'Đặc quyền trợ giá HS-SV & Giáo dục') }}</a></li>
+                            <li><a href="{{ locale_url('/cau-hoi-thuong-gap/chinh-sach-dac-quyen-cho-thanh-vien-vip-uu-dai-len-toi-1-300-000-vnd-va-tich-diem-thanh-vien-thanh-huong-technology') }}">{{ ui('footer.vip_member', 'Chính sách Thành viên VIP & Tích điểm') }}</a></li>
+                        </ul>
+                    </div>
                     
                 </div>
 
@@ -197,13 +206,6 @@
                         <li><a href="{{ locale_url('/cau-hoi-thuong-gap/chinh-sach-bao-mat-quen-rieng-tu') }}">{{ ui('footer.privacy_policy', 'Bảo mật thông tin khách hàng') }}</a></li>
                         <li><a href="{{ locale_url('/cau-hoi-thuong-gap/free-ship-cod-nhan-hang-thanh-toan') }}">{{ ui('footer.shipping_policy', 'Chính sách giao hàng & Vận chuyển') }}</a></li>
                         <li><a href="{{ locale_url('/cau-hoi-thuong-gap/thu-cu-doi-moi-toi-ngay-laptoprevn-thu-mua-laptop') }}">{{ ui('footer.trade_in_policy', 'Chính sách Thu cũ đổi mới') }}</a></li>
-                    </ul>
-                    <h4 class="mt-3">{{ ui('footer.promo_title', 'Thông tin khuyến mại') }}</h4>
-                    <ul class="footer-list">
-                        <li><a href="{{ locale_url('/back-to-school') }}">{{ ui('footer.b2s_2026', 'Giảm giá mùa Tựu Trường 2026') }}</a></li>
-                        <li><a href="{{ locale_url('/cau-hoi-thuong-gap/chuong-trinh-chao-he-sale-ruc-ro-ap-dung-cho-toan-bo-nganh-hang-tai-laptoprevn') }}">{{ ui('footer.summer_sale', 'Chương trình Chào Hè - Sale Rực Rỡ') }}</a></li>
-                        <li><a href="{{ locale_url('/cau-hoi-thuong-gap/dac-quyen-tro-gia-danh-rieng-cho-hoc-sinh-sinh-vien-nganh-giao-duc') }}">{{ ui('footer.student_privilege', 'Đặc quyền trợ giá HS-SV & Giáo dục') }}</a></li>
-                        <li><a href="{{ locale_url('/cau-hoi-thuong-gap/chinh-sach-dac-quyen-cho-thanh-vien-vip-uu-dai-len-toi-1-300-000-vnd-va-tich-diem-thanh-vien-thanh-huong-technology') }}">{{ ui('footer.vip_member', 'Chính sách Thành viên VIP & Tích điểm') }}</a></li>
                     </ul>
                 </div>
                 <button type="button" class="btn-footer-toggle" id="btnFooterToggle">
@@ -253,7 +255,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const btnToggle = document.getElementById('btnFooterToggle');
     if (btnToggle) {
         btnToggle.addEventListener('click', function() {
-            const colsToToggle = document.querySelectorAll('.footer-content .footer-col:nth-child(3), .footer-content .footer-col:nth-child(4)');
+            const colsToToggle = document.querySelectorAll('.footer-content .footer-col:nth-child(3), .footer-content .footer-col:nth-child(4), .footer-content .footer-promo-block');
             const textSpan = this.querySelector('span');
             
             this.classList.toggle('is-expanded');

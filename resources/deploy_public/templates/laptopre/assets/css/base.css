@@ -730,22 +730,25 @@ ul.fs-mnsul3>li>ul.sub-menu-custom { position: absolute; top: 0; left: 108%; wid
     overflow: hidden;
     box-shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
 }
-.th-vmodal-hd {
-    background: #ffffff;
-    border-bottom: 1px solid #eef2f7;
-    padding: 15px 18px;
+.th-voucher-modal .th-vmodal-hd {
+    background: #48a3f6;
+    border-bottom: 0;
+    padding: 14px 18px;
     align-items: flex-start;
 }
-.th-vmodal-hd .modal-title {
+.th-voucher-modal .th-vmodal-hd .modal-title {
     font-size: 16px;
     font-weight: 800;
-    color: #0f172a;
+    color: #ffffff;
+    text-transform: uppercase;
 }
-.th-vmodal-hd .modal-title i { color: #0159a0; }
-.th-vmodal-sub {
+.th-voucher-modal .th-vmodal-hd .modal-title i { color: #ffffff; }
+.th-voucher-modal .th-vmodal-hd .close { color: #ffffff; text-shadow: none; opacity: .95; }
+.th-voucher-modal .th-vmodal-sub {
     margin: 2px 0 0;
     font-size: 12px;
-    color: #64748b;
+    color: #ffffff;
+    opacity: .95;
 }
 .th-vmodal-ft {
     background: #f8fafc;
@@ -1247,7 +1250,28 @@ ul.fs-mnsul3>li>ul.sub-menu-custom { position: absolute; top: 0; left: 108%; wid
 @media (min-width: 576px) {
     .modal-dialog.modal-answer { max-width: 1000px; margin: 1.75rem auto; }
 }
-.modal-header .modal-title { color: #1b7ad8; font-weight: bold; font-size: 18px; text-transform: uppercase }
+.modal-header .modal-title { color: #ffffff; font-weight: bold; font-size: 18px; text-transform: uppercase }
+.modal-header .modal-title i { color: #ffffff; }
+.modal-header .close { color: #ffffff; text-shadow: none; opacity: .92; }
+.modal-header .close:hover { color: #ffffff; opacity: 1; }
+/* Header modal nen sang (bg-light / nen trang inline / lop rieng): chu va nut dong dung mau dam */
+.modal-header.bg-light .close,
+.modal-header.bg-white .close,
+.modal-header[style*="background: #fff"] .close,
+.modal-header[style*="background:#fff"] .close,
+.th-cancel-modal-header.modal-header .close,
+.th-b2b-edit-modal-header.modal-header .close,
+.z-modal-header.modal-header .close { color: #171d29; text-shadow: none; opacity: .65; }
+.modal-header.bg-light .close:hover,
+.modal-header.bg-white .close:hover,
+.modal-header[style*="background: #fff"] .close:hover,
+.modal-header[style*="background:#fff"] .close:hover { color: #171d29; opacity: 1; }
+.modal-header.bg-light .modal-title i,
+.modal-header.bg-white .modal-title i { color: inherit; }
+.modal-header.bg-light .modal-title:not([style]),
+.modal-header.bg-white .modal-title:not([style]) { color: #0159a0; }
+.modal-header[style*="background: #fff"] .modal-title i:not([class*="text-"]),
+.modal-header[style*="background:#fff"] .modal-title i:not([class*="text-"]) { color: inherit; }
 .close-css { font-size: 14px; font-weight: 400; vertical-align: middle; margin-left: 5px; }
 .modal-body img { max-width: 100% !important; height: auto !important; display: block; margin: 10px auto; border-radius: 4px; }
 .modal-body { padding: 20px 30px; color: #333; }
@@ -2825,13 +2849,13 @@ i.icon-cps-face {
     flex-shrink: 0;
 }
 .th-catbar-link i:first-child {
-    color: #1b7ad8;
+    color: #0159a0;
     font-size: 13px;
     flex-shrink: 0;
 }
 .th-catbar-caret {
     font-size: 9.5px;
-    color: #64748b;
+    color: #475569;
     margin-left: 1px;
     transition: transform 0.18s ease;
 }
@@ -4280,7 +4304,7 @@ button:focus:not(:focus-visible) {
     gap: 6px;
     margin-top: 6px;
     padding-top: 8px;
-    border-top: 1px dashed #e0e0e0;
+    border-top: 1px solid #e5e9f0;
 }
 
 .amenity-item {
@@ -4288,7 +4312,7 @@ button:focus:not(:focus-visible) {
     align-items: center;
     gap: 5px;
     font-size: 11.5px;
-    color: #1b7ad8;
+    color: #0159a0;
     background: #edf6ff;
     border: 1px solid #c2e0fe;
     padding: 3px 8px;
@@ -4298,7 +4322,7 @@ button:focus:not(:focus-visible) {
 }
 
 .amenity-item i {
-    color: #48a3f6;
+    color: #0159a0;
     font-size: 11px;
     width: 12px;
     text-align: center;
@@ -6260,7 +6284,49 @@ html, body {
 }
 .footer {
     content-visibility: auto;
-    contain-intrinsic-size: auto 620px;
+    contain-intrinsic-size: auto 520px;
+}
+
+/* Tuong phan: chu/icon xanh tren nen xanh nhat phai dung xanh dam #0159a0 (GEMINI.md muc 8) */
+.th-zalo-gift-copy strong,
+.th-auth-modal .th-zalo-gift-copy strong { color: #0159a0 !important; }
+
+/* ==========================================================================
+   FOOTER GỌN (desktop/tablet >= 768px) — giảm khoảng trống, giữ nguyên class
+   Cột 1 thương hiệu | cột 2 Giới thiệu | cột 3 Hỗ trợ + Khuyến mại | cột 4 Chính sách
+   ========================================================================== */
+@media (min-width: 768px) {
+    .footer .footer-wrapper { padding: 18px 24px 12px; margin-bottom: 12px; }
+    .footer .footer-content { gap: 6px 22px; margin-bottom: 10px; align-items: start; }
+    .footer .footer-col { gap: 2px; }
+    .footer .footer-col h4 { font-size: 14px; margin: 0 0 4px; line-height: 1.3; }
+    .footer .footer-col h4.mt-3 { margin-top: 12px; }
+    .footer .footer-list { gap: 0; }
+    .footer .footer-list li a { display: block; padding: 4px 0; font-size: 13px; line-height: 1.4; }
+    .footer .footer-col--brand { gap: 6px; }
+    .footer .footer-col--brand .footer-logo { width: 200px; }
+    .footer .footer-contact { line-height: 1.5; }
+    .footer .footer-contact h4 { margin-bottom: 2px; }
+    .footer .footer-contact p { margin: 0 0 2px; }
+    .footer .footer-payment h4 { margin-bottom: 4px; }
+    .footer .footer-payment .payment-list img { width: 100%; max-width: 240px; }
+    .footer .footer-col .social { gap: 8px; margin-top: 2px; }
+    .footer .social-logo { width: 34px; height: 34px; padding: 6px; }
+    .footer .footer-divider { margin: 10px 0; }
+    .footer .footer-bottom { gap: 16px; }
+    .footer .copyright { font-size: 12px; line-height: 1.5; }
+    .footer .footer-badges { margin-top: 0; gap: 12px; }
+    .footer .footer-badges a:nth-child(1) img { width: 260px; }
+    .footer .thanhhuong-showrooms { padding: 14px 18px; margin-bottom: 12px; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+    .footer .footer-content { grid-template-columns: repeat(2, 1fr); gap: 14px 24px; }
+}
+/* Mobile: khoi khuyen mai nam trong cot 2 nhung chi hien khi bam Xem them */
+@media (max-width: 767.98px) {
+    .footer .footer-promo-block { display: none; }
+    .footer .footer-promo-block.show-on-mobile { display: block; animation: fadeIn 0.3s ease; }
+    .footer .footer-promo-block h4.mt-3 { margin-top: 14px; }
 }
 
 /* ==========================================================================
